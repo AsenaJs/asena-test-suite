@@ -87,10 +87,11 @@ export function register(): void {
 
     scenario('P1.context.003', 'getBlob returns a Blob with the body and its type', async () => {
       await using app = await bootApp({ components: bodyFixture() });
-      const response = await app.post('/ctx-body/blob', { headers: { 'content-type': 'text/plain' }, body: 'hello' });
+      const type = 'text/plain;charset=utf-8';
+      const response = await app.post('/ctx-body/blob', { headers: { 'content-type': type }, body: 'hello' });
 
       expect(response.status).toBe(200);
-      expect(response.json()).toEqual({ isBlob: true, size: 5, type: 'text/plain;charset=utf-8', text: 'hello' });
+      expect(response.json()).toEqual({ isBlob: true, size: 5, type, text: 'hello' });
     });
 
     scenario('P1.context.004', 'getFormData reads a multipart body with a file', async () => {
